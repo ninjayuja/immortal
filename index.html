@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c10">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="디아블로 이모탈 일일·주간 숙제 체크리스트 · 제작: 그렘린 (Base CampS)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="디아블로 이모탈 일일·주간 숙제표">
+<meta property="og:description" content="본캐·부캐 일일·주간 숙제 체크리스트 · 제작: 그렘린 (Base CampS)">
+<meta property="og:url" content="https://ninjayuja.github.io/immortal/">
+<title>디아블로 이모탈 숙제표</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;}
+:root{
+  --bg:#0b0c10; --bg2:#14161d; --bg3:#1c1f29;
+  --gold:#d4af37; --gold2:#f0d98a; --crimson:#dc2626;
+  --green:#22c55e; --yellow:#eab308; --gray:#6b7280;
+  --txt:#e8e6e3; --dim:#9aa0ab; --line:rgba(212,175,55,.16);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;padding:0;min-height:100vh;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Samsung One","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.45;letter-spacing:-0.01em;
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior-y:contain;
+}
+body::before{
+  content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 55% at 50% -8%, rgba(220,38,38,.22), rgba(220,38,38,0) 62%),
+    radial-gradient(90% 45% at 50% 108%, rgba(212,175,55,.10), rgba(212,175,55,0) 60%),
+    linear-gradient(180deg,#0b0c10 0%,#0b0c10 45%,#0d0e13 100%);
+}
+body.noscroll{overflow:hidden;}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
+button{cursor:pointer;border:0;background:none;-webkit-appearance:none;appearance:none;touch-action:manipulation;}
+button:disabled{cursor:default;opacity:.35;}
+h1,h2,h3,p{margin:0;}
+
+.app{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 14px calc(96px + var(--safe-b));}
+
+/* ---------- header ---------- */
+.hdr{padding:calc(16px + var(--safe-t)) 0 2px;}
+.brand{display:flex;align-items:center;gap:11px;}
+.crest{
+  flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(160deg,#2a2314,#141419);border:1px solid rgba(212,175,55,.42);
+  box-shadow:0 6px 18px -10px rgba(212,175,55,.8), inset 0 0 14px rgba(212,175,55,.10);
+  color:#e8c96a;
+}
+.brandtext{min-width:0;}
+.title{
+  font-size:22px;font-weight:900;line-height:1.15;letter-spacing:-0.02em;
+  background:linear-gradient(180deg,#f7ebbe 0%,#d4af37 58%,#a8842a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sub{font-size:12px;color:#b9bec9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.meta{font-size:11px;color:#767d8a;margin-top:1px;letter-spacing:0;}
+
+/* ---------- overall summary ---------- */
+.overall{
+  margin-top:12px;padding:10px 12px 11px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(28,31,41,.92),rgba(17,19,25,.92));
+  box-shadow:0 12px 26px -22px #000;
+}
+.ovtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.ovtitle{font-size:11px;font-weight:800;letter-spacing:.10em;color:#c9b271;}
+.ovmeta{font-size:11px;color:#7d8490;}
+.ov-row{display:flex;align-items:center;gap:9px;margin-top:5px;}
+.ov-label{flex:none;width:46px;font-size:12px;color:#9aa0ab;font-weight:700;}
+.ov-bar{position:relative;flex:1;height:8px;border-radius:99px;background:#07080b;overflow:hidden;border:1px solid rgba(255,255,255,.05);}
+.ov-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8a6d1f,#d4af37);transition:width .3s ease;}
+.ov-row.week .ov-fill{background:linear-gradient(90deg,#7a2b2b,#dc2626);}
+.ov-pct{flex:none;width:40px;text-align:right;font-size:12px;font-weight:800;color:#e8c96a;font-variant-numeric:tabular-nums;}
+.ov-row.week .ov-pct{color:#f0a3a3;}
+
+/* ---------- character strip ---------- */
+.charstrip{
+  position:sticky;top:0;z-index:25;display:flex;gap:8px;align-items:center;
+  overflow-x:auto;margin:6px -14px 0;padding:11px 14px 10px;
+  background:linear-gradient(180deg,rgba(11,12,16,.985) 52%,rgba(11,12,16,.80));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(212,175,55,.10);
+  scrollbar-width:none;
+}
+.charstrip::-webkit-scrollbar{display:none;}
+.pill{
+  flex:none;display:inline-flex;align-items:center;gap:6px;max-width:170px;
+  padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#14161d;
+  color:#c5cad4;font-size:13px;font-weight:700;transition:.15s;
+}
+.pill .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pill .pct{font-size:10px;font-weight:800;color:#8b919d;font-variant-numeric:tabular-nums;}
+.pill.on{
+  background:linear-gradient(180deg,#2c2413,#1a1812);border-color:rgba(212,175,55,.62);color:#f0d98a;
+  box-shadow:0 0 0 1px rgba(212,175,55,.16),0 8px 20px -12px rgba(212,175,55,.75);
+}
+.pill.on .pct{color:#c9b271;}
+.pill.add{border-style:dashed;color:#93a08f;border-color:rgba(255,255,255,.16);background:rgba(20,22,29,.6);}
+.pill.add:active{background:#1c1f29;}
+
+/* ---------- sections ---------- */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 2px 9px;}
+.sec-head h2{font-size:13px;font-weight:900;letter-spacing:.12em;color:#e8c96a;}
+.sec-head .sec-stat{font-size:12px;color:#8f95a1;font-variant-numeric:tabular-nums;}
+.sec-head .sec-stat b{color:#d8d3c4;}
+.qgrid{display:grid;grid-template-columns:1fr;gap:10px;}
+
+/* ---------- cards ---------- */
+.card{
+  position:relative;padding:12px;border-radius:14px;border:1px solid rgba(212,175,55,.14);
+  background:linear-gradient(165deg,#161922,#111319);
+  box-shadow:0 14px 26px -24px #000;
+}
+.card.is-part{border-color:rgba(234,179,8,.30);}
+.card.is-done{border-color:rgba(34,197,94,.34);background:linear-gradient(165deg,#121a15,#10161a);}
+.chead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.ctitle{min-width:0;}
+.ctitle .t{font-size:15px;font-weight:800;color:#f0eee9;}
+.ctitle .d{display:block;font-size:11px;color:#8b919d;margin-top:1px;}
+.cright{flex:none;display:flex;align-items:center;gap:7px;}
+.cnt{font-size:13px;font-weight:800;color:#cfd4dd;font-variant-numeric:tabular-nums;}
+.cnt .of{color:#6f7682;font-weight:700;}
+.dot{width:8px;height:8px;border-radius:50%;background:#6b7280;flex:none;}
+.dot.g{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.65);}
+.dot.y{background:#eab308;box-shadow:0 0 8px rgba(234,179,8,.55);}
+.kebab{width:30px;height:30px;margin:-6px -6px -6px 0;border-radius:8px;color:#7d8490;font-size:17px;font-weight:900;line-height:1;}
+.kebab:active{background:#252a35;color:#e8c96a;}
+
+.cbody{margin-top:11px;}
+.checkrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.chks{display:flex;gap:8px;flex-wrap:wrap;}
+.chk{
+  width:46px;height:44px;border-radius:10px;border:1px solid rgba(212,175,55,.34);
+  background:#07080b;color:#22c55e;font-size:19px;font-weight:900;
+  display:grid;place-items:center;transition:.15s;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.chk span{opacity:0;transform:scale(.6);transition:.15s;}
+.chk.on{background:linear-gradient(180deg,#15361f,#0e2216);border-color:rgba(34,197,94,.55);box-shadow:inset 0 0 14px rgba(34,197,94,.20);}
+.chk.on span{opacity:1;transform:none;}
+.chk:active{transform:scale(.96);}
+.btn-all{
+  margin-left:auto;min-height:44px;padding:0 13px;border-radius:10px;
+  border:1px solid rgba(212,175,55,.36);background:linear-gradient(180deg,#1b1e28,#14161d);
+  color:#e8c96a;font-size:13px;font-weight:800;white-space:nowrap;
+}
+.btn-all.isdone{border-color:rgba(255,255,255,.13);color:#8b919d;background:#14161d;}
+
+.steps{display:grid;gap:6px;}
+.stp{
+  min-height:44px;border-radius:10px;border:1px solid rgba(212,175,55,.26);
+  background:linear-gradient(180deg,#1b1e28,#14161d);color:#e2d7b4;
+  font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;
+}
+.stp:active{background:#252a35;}
+.stp.minus{color:#d3a9a9;border-color:rgba(220,38,38,.26);}
+.stp.complete{
+  width:100%;margin-top:6px;min-height:42px;font-size:13px;
+  border-color:rgba(212,175,55,.48);color:#f4e3a1;
+  background:linear-gradient(180deg,#332a14,#1d1a10);
+}
+.stp.complete:active{background:#3d3218;}
+.meter{display:flex;align-items:center;gap:9px;margin-top:10px;}
+.bar{position:relative;flex:1;height:7px;border-radius:99px;background:#07080b;overflow:hidden;border:1px solid rgba(255,255,255,.05);}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8a6d1f,#d4af37);transition:width .25s ease;}
+.card.is-part .bar>i{background:linear-gradient(90deg,#a16207,#eab308);}
+.card.is-done .bar>i{background:linear-gradient(90deg,#15803d,#22c55e);}
+.numin{
+  flex:none;width:64px;height:36px;padding:0 4px;text-align:center;border-radius:9px;
+  border:1px solid rgba(255,255,255,.13);background:#07080b;color:#f0eee9;
+  font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.numin:focus{outline:none;border-color:rgba(212,175,55,.6);box-shadow:0 0 0 3px rgba(212,175,55,.12);}
+.numin::-webkit-outer-spin-button,.numin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.unit{flex:none;font-size:11px;color:#8b919d;width:14px;}
+
+.days{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.daybtn{
+  min-height:54px;border-radius:12px;border:1px solid rgba(212,175,55,.24);
+  background:#0d0f15;color:#d8d3c4;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;font-size:14px;font-weight:800;
+}
+.daybtn .dv{font-size:10px;font-weight:700;color:#757c88;}
+.daybtn.on{border-color:rgba(34,197,94,.5);background:linear-gradient(180deg,#16281d,#0f1a14);color:#86efac;}
+.daybtn.on .dv{color:#4ade80;}
+.daybtn:active{transform:scale(.98);}
+
+.addq{
+  width:100%;min-height:44px;border-radius:12px;border:1px dashed rgba(212,175,55,.26);
+  background:rgba(20,22,29,.5);color:#a49b85;font-size:13px;font-weight:800;
+}
+.addq:active{background:#1c1f29;}
+
+/* ---------- tip ---------- */
+.tip{
+  display:flex;gap:9px;align-items:flex-start;margin:16px 0 4px;padding:11px 12px;
+  border-radius:12px;border:1px solid rgba(212,175,55,.12);background:rgba(28,31,41,.68);
+  color:#9aa0ab;font-size:12px;line-height:1.55;
+}
+.tip .ic{flex:none;color:#c9b271;font-weight:900;}
+.tip .tx{flex:1;min-width:0;}
+.tip .x{flex:none;width:26px;height:26px;margin:-4px -4px 0 0;border-radius:7px;color:#7d8490;font-size:13px;font-weight:900;}
+.tip .x:active{background:#252a35;}
+
+.empty{
+  padding:22px 14px;text-align:center;color:#7d8490;font-size:13px;
+  border:1px dashed rgba(255,255,255,.10);border-radius:14px;
+}
+
+/* ---------- history ---------- */
+.monthnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px;}
+.monthnav .mlabel{font-size:15px;font-weight:900;color:#f0eee9;letter-spacing:0;}
+.monthnav button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#14161d;color:#c9b271;font-size:17px;font-weight:900;}
+.monthnav button:disabled{color:#40454f;}
+.calhead{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px;}
+.calhead span{text-align:center;font-size:11px;font-weight:800;color:#767d8a;}
+.calhead span:first-child{color:#b06a6a;}
+.calhead span:last-child{color:#6a8bb0;}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.cc{
+  position:relative;aspect-ratio:1/1;min-height:38px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.05);background:rgba(20,22,29,.55);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:5px 0 0;color:#8b919d;font-size:12px;font-weight:700;
+}
+.cc.blank{visibility:hidden;border:0;background:none;}
+.cc .dnum{line-height:1;}
+.cc .cbar{position:absolute;left:6px;right:6px;bottom:5px;height:4px;border-radius:99px;background:#07080b;overflow:hidden;display:block;}
+.cc .cbar>i{display:block;height:100%;border-radius:99px;background:#6b7280;}
+.cc.lvl0 .cbar>i{background:#4b5563;}
+.cc.lvl1 .cbar>i{background:linear-gradient(90deg,#a16207,#eab308);}
+.cc.lvl2 .cbar>i{background:linear-gradient(90deg,#8a6d1f,#d4af37);}
+.cc.lvl3{border-color:rgba(34,197,94,.32);background:rgba(20,40,28,.55);color:#c9e9d3;}
+.cc.lvl3 .cbar>i{background:linear-gradient(90deg,#15803d,#22c55e);}
+.cc.has{color:#e8e6e3;}
+.cc.today{box-shadow:0 0 0 1px rgba(212,175,55,.55) inset;border-color:rgba(212,175,55,.5);}
+.cc.sel{outline:2px solid rgba(212,175,55,.55);outline-offset:1px;}
+.cc:active{transform:scale(.96);}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:10px 2px 0;font-size:10.5px;color:#767d8a;}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px;}
+
+.dhead{font-size:13px;font-weight:900;color:#e8c96a;margin-bottom:9px;}
+.dchar{padding:9px 0;border-top:1px solid rgba(255,255,255,.06);}
+.dhead + .dchar{border-top:0;padding-top:0;}
+.dchead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.dchead span{font-size:13px;font-weight:800;color:#dedbd4;}
+.dchead b{font-size:12px;color:#c9b271;font-variant-numeric:tabular-nums;}
+.ditems{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.ditem{font-size:10.5px;font-weight:700;color:#8b919d;border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:2px 6px;background:rgba(11,12,16,.6);}
+.ditem.on{color:#86efac;border-color:rgba(34,197,94,.3);background:rgba(21,54,31,.45);}
+
+.wcard{
+  padding:11px 12px;border-radius:12px;border:1px solid rgba(220,38,38,.18);
+  background:linear-gradient(165deg,#1a1418,#121318);margin-bottom:9px;
+}
+.wcard .whead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.wcard .wlabel{font-size:12px;font-weight:900;color:#e7c9c9;letter-spacing:0;}
+.wcard .wrate{font-size:12px;font-weight:900;color:#f0a3a3;font-variant-numeric:tabular-nums;}
+.wrow{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#9aa0ab;margin-top:5px;}
+.wrow b{color:#cfd4dd;font-variant-numeric:tabular-nums;}
+.wmini{height:4px;border-radius:99px;background:#07080b;overflow:hidden;margin-top:8px;}
+.wmini>i{display:block;height:100%;background:linear-gradient(90deg,#7a2b2b,#dc2626);}
+
+/* ---------- bottom nav ---------- */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:rgba(11,12,16,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid rgba(212,175,55,.15);
+  padding:5px 0 calc(5px + var(--safe-b)) ;
+}
+.nav button{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:50px;color:#7d8490;font-size:10.5px;font-weight:800;letter-spacing:.02em;
+}
+.nav button svg{display:block;}
+.nav button.on{color:#e8c96a;}
+.nav button.on svg{filter:drop-shadow(0 0 6px rgba(212,175,55,.5));}
+.nav .navwrap{max-width:680px;margin:0 auto;display:flex;width:100%;}
+
+/* ---------- modal ---------- */
+.mwrap{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .18s ease;}
+.mwrap.in{opacity:1;}
+.mback{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.66);}
+.mbox{
+  position:relative;width:100%;max-width:470px;max-height:88vh;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#1b1e28,#111319);
+  border:1px solid rgba(212,175,55,.22);border-bottom:0;
+  border-radius:18px 18px 0 0;padding:16px 16px calc(16px + var(--safe-b));
+  transform:translateY(18px);transition:transform .2s ease;
+  box-shadow:0 -18px 40px -20px #000;
+}
+.mwrap.in .mbox{transform:none;}
+.mscroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.mtitle{font-size:16px;font-weight:900;color:#f0eee9;letter-spacing:-0.01em;}
+.mhead .x{width:34px;height:34px;margin:-6px -8px -6px 0;border-radius:9px;color:#8b919d;font-size:15px;font-weight:900;}
+.mhead .x:active{background:#252a35;}
+.mtext{font-size:12.5px;color:#9aa0ab;line-height:1.6;margin-bottom:12px;}
+.mtext b{color:#e8c96a;}
+.mfoot{display:flex;gap:8px;margin-top:16px;}
+.mfoot .btn{flex:1;}
+.mgroup{border-top:1px solid rgba(255,255,255,.07);padding-top:13px;margin-top:13px;}
+.mgroup:first-of-type{border-top:0;padding-top:0;margin-top:0;}
+.mgh{font-size:10.5px;font-weight:900;letter-spacing:.12em;color:#c9b271;margin-bottom:9px;}
+
+.field{margin-bottom:11px;}
+.field>label{display:block;font-size:11.5px;font-weight:800;color:#9aa0ab;margin-bottom:5px;}
+.frow{display:flex;gap:8px;align-items:center;}
+.frow .inp{flex:1;}
+.frow select.inp{flex:1.1;}
+.hint{font-size:10.5px;color:#767d8a;margin-top:5px;line-height:1.5;}
+
+.inp{
+  width:100%;min-height:46px;padding:0 12px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.13);background:#07080b;color:#f0eee9;font-size:16px;
+}
+.inp:focus{outline:none;border-color:rgba(212,175,55,.62);box-shadow:0 0 0 3px rgba(212,175,55,.12);}
+input[type="time"].inp{min-height:46px;padding:0 10px;}
+select.inp{
+  min-height:46px;padding:0 10px;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#8b919d 50%),linear-gradient(135deg,#8b919d 50%,transparent 50%);
+  background-position:calc(100% - 17px) 20px,calc(100% - 12px) 20px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px;
+}
+.btn{
+  min-height:46px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.13);
+  background:#1c1f29;color:#e8e6e3;font-size:14px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:active{transform:scale(.99);}
+.btn.gold{background:linear-gradient(180deg,#3b3014,#241d0e);border-color:rgba(212,175,55,.6);color:#f4e3a1;}
+.btn.danger{background:linear-gradient(180deg,#3d1414,#241010);border-color:rgba(220,38,38,.5);color:#fca5a5;}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.14);color:#c5cad4;}
+.btn.wide{width:100%;}
+.btn.sm{min-height:38px;padding:0 12px;font-size:12.5px;border-radius:10px;}
+
+.crow{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
+.crow .inp{flex:1;min-height:42px;}
+.cbtns{display:flex;gap:5px;flex:none;}
+.mini{
+  width:36px;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.12);
+  background:#14161d;color:#c5cad4;font-size:12px;font-weight:900;
+}
+.mini.del{width:auto;padding:0 9px;color:#f0a3a3;border-color:rgba(220,38,38,.3);}
+.mini.wide2{width:auto;padding:0 11px;color:#f4e3a1;border-color:rgba(212,175,55,.35);}
+
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.hrow:last-child{border-bottom:0;}
+.hrow .hname{font-size:13px;font-weight:700;color:#d8d5ce;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hrow .hkind{font-size:10px;color:#767d8a;margin-left:6px;}
+.vtag{font-size:10px;font-weight:800;color:#c9b271;border:1px solid rgba(212,175,55,.3);border-radius:5px;padding:1px 5px;}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(78px + var(--safe-b));transform:translate(-50%,12px);
+  z-index:90;max-width:86vw;padding:11px 16px;border-radius:12px;
+  background:rgba(28,31,41,.98);border:1px solid rgba(212,175,55,.34);color:#f0eee9;
+  font-size:13px;font-weight:700;text-align:center;line-height:1.4;
+  box-shadow:0 14px 30px -14px #000;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+@media (min-width:700px){
+  .app{max-width:780px;padding-left:20px;padding-right:20px;}
+  .nav .navwrap{max-width:780px;}
+  .charstrip{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;}
+  .qgrid{grid-template-columns:1fr 1fr;align-items:start;}
+  .title{font-size:25px;}
+  .mwrap{align-items:center;padding:20px;}
+  .mbox{border-radius:18px;border-bottom:1px solid rgba(212,175,55,.22);max-height:84vh;}
+  .cal{gap:7px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="hdr">
+    <div class="brand">
+      <div class="crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.6 20 5.4v6.1c0 4.4-3.2 8.3-8 9.9-4.8-1.6-8-5.5-8-9.9V5.4L12 2.6z"/>
+          <path d="M12 7.4v8.2M8.6 11.1h6.8"/>
+        </svg>
+      </div>
+      <div class="brandtext">
+        <h1 class="title" id="appTitle">디아블로 이모탈</h1>
+        <p class="sub" id="appSub">일일·주간 숙제표 · 제작: 그렘린 (Base CampS)</p>
+        <p class="meta" id="appMeta"></p>
+      </div>
+    </div>
+
+    <div class="overall" id="overall"></div>
+  </header>
+
+  <div class="charstrip" id="charstrip"></div>
+
+  <main id="main">
+    <section id="view-quests"></section>
+    <section id="view-history" hidden></section>
+  </main>
+</div>
+
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="navwrap">
+    <button data-act="tab" data-tab="quests" class="on">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 6h9M4 12h9M4 18h6"/><path d="M16.5 17.4l1.9 1.9 3.1-3.8"/>
+      </svg>
+      <span>숙제</span>
+    </button>
+    <button data-act="tab" data-tab="history">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.2" y="4.8" width="17.6" height="15.4" rx="2.4"/><path d="M3.2 9.4h17.6M8 2.8v3.4M16 2.8v3.4"/>
+      </svg>
+      <span>기록</span>
+    </button>
+    <button data-act="settings">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.1"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+      </svg>
+      <span>설정</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   CORE — 순수 로직 (날짜/기간 계산, 숙제 진행도, 초기화·기록)
+   ============================================================ */
+
+var VERSION = 1;
+var DATA_KEY = 'di_clan_v1_data';
+var BROKEN_PREFIX = 'di_clan_v1_broken_';
+var WEEKDAYS = ['일','월','화','수','목','금','토'];
+var HISTORY_MAX = 400;
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function clampInt(n, min, max){
+  n = Math.round(Number(n));
+  if (!isFinite(n)) n = min;
+  if (n < min) n = min;
+  if (n > max) n = max;
+  return n;
+}
+function pctStr(r){ return Math.round(Math.max(0, Math.min(1, Number(r) || 0)) * 100) + '%'; }
+function ratioOf(r){ return Math.max(0, Math.min(1, Number(r) || 0)); }
+function r3(n){ return Math.round((Number(n) || 0) * 1000) / 1000; }
+function uid(p){
+  return (p || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+/* ---- date helpers ---- */
+function dateKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function keyToDate(k){
+  var p = String(k || '').split('-');
+  if (p.length < 3) return null;
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  return isNaN(d.getTime()) ? null : d;
+}
+function parseHM(s, defH, defM){
+  var out = { h: defH, m: defM };
+  if (typeof s === 'string' && s.indexOf(':') > 0){
+    var p = s.split(':');
+    var h = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (isFinite(h) && h >= 0 && h <= 23) out.h = h;
+    if (isFinite(m) && m >= 0 && m <= 59) out.m = m;
+  }
+  return out;
+}
+function normHM(s){
+  var hm = parseHM(s, 3, 0);
+  return pad2(hm.h) + ':' + pad2(hm.m);
+}
+/* 일일 기간 시작: 가장 최근의 '리셋 시각' */
+function dailyStart(now, resetStr){
+  var hm = parseHM(resetStr || '03:00', 3, 0);
+  var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hm.h, hm.m, 0, 0);
+  if (now.getTime() < d.getTime()){
+    d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, hm.h, hm.m, 0, 0);
+  }
+  return d;
+}
+/* 주간 기간 시작: 가장 최근의 '리셋 요일/시각' */
+function weeklyStart(now, resetDay, resetStr){
+  var hm = parseHM(resetStr || '03:00', 3, 0);
+  var wd = (typeof resetDay === 'number' && resetDay >= 0 && resetDay <= 6) ? Math.round(resetDay) : 1;
+  var diff = (now.getDay() - wd + 7) % 7;
+  var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diff, hm.h, hm.m, 0, 0);
+  if (now.getTime() < d.getTime()){
+    d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diff - 7, hm.h, hm.m, 0, 0);
+  }
+  return d;
+}
+
+/* ---- 기본 숙제 정의 ---- */
+function defaultQuests(){
+  return {
+    daily: [
+      { id:'bounty',   title:'현상금사냥', desc:'',            kind:'check', total:2,  unit:'판', steps:[], days:[], custom:false, hidden:false },
+      { id:'battle',   title:'전장',       desc:'',            kind:'check', total:3,  unit:'판', steps:[], days:[], custom:false, hidden:false },
+      { id:'dailygem', title:'일보',       desc:'일일 일반 보석', kind:'count', total:12, unit:'개', steps:[1,3,6], days:[], custom:false, hidden:false }
+    ],
+    weekly: [
+      { id:'relic',    title:'성물',   desc:'', kind:'days',  total:2,  unit:'회', steps:[], days:[{k:'mon',label:'월요일'},{k:'thu',label:'목요일'}], custom:false, hidden:false },
+      { id:'gyun',     title:'공균',   desc:'', kind:'count', total:10, unit:'회', steps:[1,2], days:[], custom:false, hidden:false },
+      { id:'weekgem',  title:'주간보석', desc:'', kind:'count', total:63, unit:'개', steps:[1,3,9], days:[], custom:false, hidden:false },
+      { id:'vanguard', title:'선봉대', desc:'', kind:'days',  total:2,  unit:'회', steps:[], days:[{k:'mon',label:'월요일'},{k:'thu',label:'목요일'}], custom:false, hidden:false },
+      { id:'mudun',    title:'무던',   desc:'', kind:'check', total:3,  unit:'판', steps:[], days:[], custom:false, hidden:false }
+    ]
+  };
+}
+
+function freshState(){
+  return {
+    version: VERSION,
+    settings: {
+      title: '디아블로 이모탈',
+      subtitle: '일일·주간 숙제표 · 제작: 그렘린 (Base CampS)',
+      dailyReset: '03:00',
+      weeklyDay: 1,
+      weeklyTime: '03:00',
+      tipDismissed: false
+    },
+    activeId: '',
+    chars: [],
+    quests: defaultQuests(),
+    periods: { daily: '', weekly: '' },
+    history: []
+  };
+}
+
+function ensureBaseOn(s){
+  if (!s.quests || typeof s.quests !== 'object') s.quests = defaultQuests();
+  if (!Array.isArray(s.quests.daily)) s.quests.daily = defaultQuests().daily;
+  if (!Array.isArray(s.quests.weekly)) s.quests.weekly = defaultQuests().weekly;
+  if (!s.periods || typeof s.periods !== 'object') s.periods = { daily:'', weekly:'' };
+  if (!Array.isArray(s.history)) s.history = [];
+  if (!Array.isArray(s.chars) || s.chars.length === 0){
+    s.chars = [{ id: uid('c'), name: '본캐', progress: {} }];
+  }
+  var found = false;
+  for (var i = 0; i < s.chars.length; i++){ if (s.chars[i].id === s.activeId) found = true; }
+  if (!found) s.activeId = s.chars[0].id;
+  return s;
+}
+
+function sanitizeQuest(q){
+  if (!q || typeof q !== 'object') return null;
+  var kind = (q.kind === 'check' || q.kind === 'count' || q.kind === 'days') ? q.kind : 'count';
+  var total = clampInt(q.total, 1, 999);
+  var steps = [];
+  if (Array.isArray(q.steps)){
+    for (var i = 0; i < q.steps.length && steps.length < 4; i++){
+      var v = Number(q.steps[i]);
+      if (isFinite(v) && v > 0 && v < 1000) steps.push(Math.round(v));
+    }
+  }
+  if (!steps.length) steps = [1];
+  var days = [];
+  if (kind === 'days'){
+    if (Array.isArray(q.days) && q.days.length){
+      for (var j = 0; j < q.days.length && days.length < 2; j++){
+        var d = q.days[j];
+        if (!d || typeof d !== 'object') continue;
+        var k = String(d.k || ('d' + j)).slice(0, 12);
+        days.push({ k: k, label: String(d.label || '요일').slice(0, 8) });
+      }
+    }
+    if (!days.length) days = [{ k:'mon', label:'월요일' }, { k:'thu', label:'목요일' }];
+    total = days.length;
+  }
+  return {
+    id: String(q.id || uid('q')).slice(0, 40),
+    title: (typeof q.title === 'string' && q.title.trim() ? q.title.trim() : '숙제').slice(0, 30),
+    desc: (typeof q.desc === 'string' ? q.desc : '').slice(0, 30),
+    kind: kind,
+    total: total,
+    unit: (typeof q.unit === 'string' ? q.unit : '').slice(0, 4),
+    steps: steps,
+    days: days,
+    custom: !!q.custom,
+    hidden: !!q.hidden
+  };
+}
+
+function hydrate(raw){
+  var s = freshState();
+  if (!raw || typeof raw !== 'object'){ return ensureBaseOn(s); }
+
+  if (raw.settings && typeof raw.settings === 'object'){
+    var g = raw.settings;
+    if (typeof g.title === 'string' && g.title.trim()) s.settings.title = g.title.trim().slice(0, 30);
+    if (typeof g.subtitle === 'string' && g.subtitle.trim()) s.settings.subtitle = g.subtitle.trim().slice(0, 40);
+    if (typeof g.dailyReset === 'string' && /^\d{1,2}:\d{1,2}$/.test(g.dailyReset)) s.settings.dailyReset = normHM(g.dailyReset);
+    if (typeof g.weeklyTime === 'string' && /^\d{1,2}:\d{1,2}$/.test(g.weeklyTime)) s.settings.weeklyTime = normHM(g.weeklyTime);
+    if (typeof g.weeklyDay === 'number' && g.weeklyDay >= 0 && g.weeklyDay <= 6) s.settings.weeklyDay = Math.round(g.weeklyDay);
+    s.settings.tipDismissed = !!g.tipDismissed;
+  }
+
+  if (raw.quests && typeof raw.quests === 'object'){
+    ['daily','weekly'].forEach(function(k){
+      var src = raw.quests[k];
+      if (!Array.isArray(src)) return;
+      var out = [], have = {};
+      for (var i = 0; i < src.length; i++){
+        var c = sanitizeQuest(src[i]);
+        if (c && !have[c.id]){ have[c.id] = true; out.push(c); }
+      }
+      var defs = defaultQuests()[k];
+      for (var j = 0; j < defs.length; j++){ if (!have[defs[j].id]) out.push(defs[j]); }
+      s.quests[k] = out;
+    });
+  }
+
+  if (Array.isArray(raw.chars)){
+    var seen = {};
+    for (var ci = 0; ci < raw.chars.length; ci++){
+      var c = raw.chars[ci];
+      if (!c || typeof c !== 'object') continue;
+      var id = String(c.id || uid('c')).slice(0, 40);
+      if (seen[id]) id = uid('c');
+      seen[id] = true;
+      var nm = (typeof c.name === 'string' && c.name.trim()) ? c.name.trim().slice(0, 12) : '캐릭터';
+      var prog = {};
+      if (c.progress && typeof c.progress === 'object'){
+        var keys = Object.keys(c.progress);
+        for (var pi = 0; pi < keys.length; pi++){
+          var qid = keys[pi], p = c.progress[qid];
+          if (!p || typeof p !== 'object') continue;
+          var days = {};
+          if (p.days && typeof p.days === 'object'){
+            var dk = Object.keys(p.days);
+            for (var di = 0; di < dk.length; di++){ if (p.days[dk[di]]) days[dk[di]] = true; }
+          }
+          prog[String(qid).slice(0, 40)] = {
+            n: isFinite(Number(p.n)) ? Math.max(0, Math.round(Number(p.n))) : 0,
+            days: days
+          };
+        }
+      }
+      s.chars.push({ id: id, name: nm, progress: prog });
+    }
+  }
+
+  if (raw.periods && typeof raw.periods === 'object'){
+    if (typeof raw.periods.daily === 'string') s.periods.daily = raw.periods.daily;
+    if (typeof raw.periods.weekly === 'string') s.periods.weekly = raw.periods.weekly;
+  }
+
+  if (Array.isArray(raw.history)){
+    for (var hi = 0; hi < raw.history.length; hi++){
+      var h = raw.history[hi];
+      if (!h || typeof h !== 'object') continue;
+      if (h.kind !== 'daily' && h.kind !== 'weekly') continue;
+      if (typeof h.key !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(h.key)) continue;
+      var chars = [];
+      if (Array.isArray(h.chars)){
+        for (var chi = 0; chi < h.chars.length; chi++){
+          var hc = h.chars[chi];
+          if (!hc || typeof hc !== 'object') continue;
+          var items = [];
+          if (Array.isArray(hc.items)){
+            for (var ii = 0; ii < hc.items.length; ii++){
+              var it = hc.items[ii];
+              if (!it) continue;
+              items.push({
+                title: String(it.title || '').slice(0, 30),
+                done: Math.max(0, Math.round(Number(it.done) || 0)),
+                total: Math.max(0, Math.round(Number(it.total) || 0))
+              });
+            }
+          }
+          chars.push({
+            id: String(hc.id || ''),
+            name: String(hc.name || '').slice(0, 12),
+            rate: ratioOf(hc.rate),
+            items: items
+          });
+        }
+      }
+      s.history.push({
+        kind: h.kind, key: h.key,
+        end: String(h.end || ''),
+        rate: ratioOf(h.rate),
+        chars: chars
+      });
+    }
+    if (s.history.length > HISTORY_MAX) s.history = s.history.slice(-HISTORY_MAX);
+  }
+
+  if (raw.activeId && s.chars.some(function(c){ return c.id === raw.activeId; })) s.activeId = raw.activeId;
+  return ensureBaseOn(s);
+}
+
+/* ---- 상태 ---- */
+var state = freshState();
+
+function save(){
+  try{
+    localStorage.setItem(DATA_KEY, JSON.stringify(state));
+    return true;
+  }catch (e){
+    if (typeof toast === 'function') toast('저장 공간이 부족해 자동 저장하지 못했어요');
+    return false;
+  }
+}
+
+function ensureBase(){ ensureBaseOn(state); }
+function activeChar(){
+  for (var i = 0; i < state.chars.length; i++){ if (state.chars[i].id === state.activeId) return state.chars[i]; }
+  state.activeId = state.chars[0].id;
+  return state.chars[0];
+}
+function findQuest(qid){
+  var i;
+  for (i = 0; i < state.quests.daily.length; i++){ if (state.quests.daily[i].id === qid) return state.quests.daily[i]; }
+  for (i = 0; i < state.quests.weekly.length; i++){ if (state.quests.weekly[i].id === qid) return state.quests.weekly[i]; }
+  return null;
+}
+function kindOfQuest(q){
+  if (!q) return 'daily';
+  for (var i = 0; i < state.quests.daily.length; i++){ if (state.quests.daily[i].id === q.id) return 'daily'; }
+  return 'weekly';
+}
+function visibleQuests(kind){
+  var arr = state.quests[kind] || [];
+  return arr.filter(function(q){ return !q.hidden; });
+}
+function getProg(ch, qid){
+  if (!ch.progress || typeof ch.progress !== 'object') ch.progress = {};
+  var p = ch.progress[qid];
+  if (!p || typeof p !== 'object') p = ch.progress[qid] = { n: 0, days: {} };
+  if (typeof p.n !== 'number' || !isFinite(p.n)) p.n = 0;
+  if (!p.days || typeof p.days !== 'object') p.days = {};
+  return p;
+}
+function questTotal(q){ return q.kind === 'days' ? (q.days ? q.days.length : 0) : Math.max(0, Math.round(q.total)); }
+function questDone(q, p){
+  if (q.kind === 'days'){
+    var c = 0, ds = q.days || pocketDays();
+    for (var i = 0; i < ds.length; i++){ if (p.days && p.days[ds[i].k]) c++; }
+    return c;
+  }
+  return Math.max(0, Math.min(questTotal(q), Math.round(p.n || 0)));
+}
+function pocketDays(){ return [{k:'mon'},{k:'thu'}]; }
+function questRatio(q, p){
+  var t = questTotal(q);
+  return t ? Math.max(0, Math.min(1, questDone(q, p) / t)) : 0;
+}
+function sectionStats(ch, kind){
+  var qs = visibleQuests(kind), sum = 0, doneCount = 0;
+  for (var i = 0; i < qs.length; i++){
+    var r = questRatio(qs[i], getProg(ch, qs[i].id));
+    sum += r;
+    if (r >= 1) doneCount++;
+  }
+  return { ratio: qs.length ? sum / qs.length : 0, done: doneCount, total: qs.length };
+}
+function overallRate(kind){
+  if (!state.chars.length) return 0;
+  var sum = 0;
+  for (var i = 0; i < state.chars.length; i++){ sum += sectionStats(state.chars[i], kind).ratio; }
+  return sum / state.chars.length;
+}
+function snapshot(kind){
+  var qs = visibleQuests(kind);
+  return state.chars.map(function(ch){
+    var st = sectionStats(ch, kind);
+    return {
+      id: ch.id,
+      name: ch.name,
+      rate: r3(st.ratio),
+      items: qs.map(function(q){
+        return { title: q.title, done: questDone(q, getProg(ch, q.id)), total: questTotal(q) };
+      })
+    };
+  });
+}
+
+/* ---- 기간 기록/초기화 ---- */
+function archive(kind, key, endKey){
+  if (!key) return;
+  var chars = snapshot(kind);
+  var any = false, sum = 0;
+  for (var i = 0; i < chars.length; i++){ if (chars[i].rate > 0) any = true; sum += chars[i].rate; }
+  if (!any) return;
+  state.history.push({
+    kind: kind,
+    key: key,
+    end: endKey || '',
+    rate: r3(chars.length ? sum / chars.length : 0),
+    chars: chars
+  });
+  if (state.history.length > HISTORY_MAX) state.history = state.history.slice(-HISTORY_MAX);
+}
+function resetProgress(kind){
+  var qs = state.quests[kind] || [];
+  for (var i = 0; i < state.chars.length; i++){
+    var ch = state.chars[i];
+    for (var j = 0; j < qs.length; j++){ ch.progress[qs[j].id] = { n: 0, days: {} }; }
+  }
+}
+/* 기간이 넘어갔는지 확인하고, 넘어갔으면 기록 후 초기화. now는 테스트용 주입 가능. */
+function rollover(now){
+  now = now || new Date();
+  var dk = dateKey(dailyStart(now, state.settings.dailyReset));
+  var wk = dateKey(weeklyStart(now, state.settings.weeklyDay, state.settings.weeklyTime));
+  var changed = false, prevD = state.periods.daily, prevW = state.periods.weekly;
+
+  if (prevD && prevD !== dk && dk > prevD){
+    archive('daily', prevD, dk);
+    resetProgress('daily');
+    changed = true;
+  } else if (prevD && prevD !== dk && dk < prevD){
+    changed = true; /* 기기 시계가 되돌아간 경우: 진행도는 건드리지 않음 */
+  }
+  if (prevW && prevW !== wk && wk > prevW){
+    archive('weekly', prevW, wk);
+    resetProgress('weekly');
+    changed = true;
+  } else if (prevW && prevW !== wk && wk < prevW){
+    changed = true;
+  }
+  if (state.periods.daily !== dk || state.periods.weekly !== wk){
+    state.periods.daily = dk;
+    state.periods.weekly = wk;
+    changed = true;
+  }
+  if (changed) save();
+  return changed;
+}
+
+/* ============================================================
+   UI
+   ============================================================ */
+
+var ui = { tab: 'quests', histMonth: null, selDay: null };
+var modalEl = null;
+var dlgResolve = null;
+var toastTimer = null;
+var storageOK = true;
+
+function $(id){ return document.getElementById(id); }
+
+/* ---- toast ---- */
+function toast(msg){
+  var el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 2400);
+}
+
+/* ---- modal ---- */
+function openModal(html){
+  closeModal();
+  var wrap = document.createElement('div');
+  wrap.className = 'mwrap';
+  wrap.innerHTML =
+    '<div class="mback" data-act="modal-close"></div>' +
+    '<div class="mbox" role="dialog" aria-modal="true"><div class="mscroll">' + html + '</div></div>';
+  document.body.appendChild(wrap);
+  document.body.classList.add('noscroll');
+  modalEl = wrap;
+  requestAnimationFrame(function(){ wrap.classList.add('in'); });
+  setTimeout(function(){
+    var f = wrap.querySelector('input:not([type=file]),select,textarea');
+    if (f){ try{ f.focus(); }catch (e){} }
+  }, 90);
+}
+function closeModal(){
+  if (!modalEl) return;
+  var w = modalEl;
+  modalEl = null;
+  w.classList.remove('in');
+  document.body.classList.remove('noscroll');
+  setTimeout(function(){ if (w.parentNode) w.parentNode.removeChild(w); }, 200);
+}
+function resolveDialog(v){
+  var r = dlgResolve;
+  dlgResolve = null;
+  closeModal();
+  if (r) r(v);
+}
+function askDialog(opt){
+  return new Promise(function(resolve){
+    var html =
+      '<div class="mhead"><div class="mtitle">' + esc(opt.title || '확인') + '</div>' +
+      '<button class="x" data-act="modal-close" aria-label="닫기">✕</button></div>' +
+      (opt.message ? '<div class="mtext">' + opt.message + '</div>' : '') +
+      '<div class="mfoot">' +
+        '<button class="btn ghost" data-act="dlg-no">' + esc(opt.cancel || '취소') + '</button>' +
+        '<button class="btn ' + (opt.danger ? 'danger' : 'gold') + '" data-act="dlg-yes">' + esc(opt.ok || '확인') + '</button>' +
+      '</div>';
+    openModal(html);
+    dlgResolve = resolve;
+  });
+}
+
+/* ---- header ---- */
+function renderHeader(){
+  var s = state.settings;
+  $('appTitle').textContent = s.title;
+  $('appSub').textContent = s.subtitle;
+  $('appMeta').textContent = '일일 ' + s.dailyReset + ' · 주간 ' + WEEKDAYS[s.weeklyDay] + ' ' + s.weeklyTime + ' 초기화';
+  document.title = s.title + ' 숙제표';
+
+  var d = overallRate('daily'), w = overallRate('weekly');
+  $('overall').innerHTML =
+    '<div class="ovtop"><span class="ovtitle">전체 요약</span><span class="ovmeta">캐릭터 ' + state.chars.length + '명 합산</span></div>' +
+    ovRow('오늘', d, false) + ovRow('이번 주', w, true);
+
+  var html = '';
+  for (var i = 0; i < state.chars.length; i++){
+    var c = state.chars[i];
+    var r = sectionStats(c, 'daily').ratio;
+    html += '<button class="pill' + (c.id === state.activeId ? ' on' : '') + '" data-act="char" data-id="' + esc(c.id) + '">' +
+      '<span class="pname">' + esc(c.name) + '</span>' +
+      '<span class="pct">' + Math.round(r * 100) + '%</span></button>';
+  }
+  html += '<button class="pill add" data-act="add-char">+ 부캐</button>';
+  html += '<button class="pill add" data-act="manage-char">편집</button>';
+  $('charstrip').innerHTML = html;
+}
+function ovRow(label, ratio, week){
+  var p = Math.round(ratioOf(ratio) * 100);
+  return '<div class="ov-row' + (week ? ' week' : '') + '">' +
+    '<span class="ov-label">' + label + '</span>' +
+    '<span class="ov-bar"><i class="ov-fill" style="width:' + p + '%"></i></span>' +
+    '<span class="ov-pct">' + p + '%</span></div>';
+}
+
+/* ---- quest view ---- */
+function renderQuests(){
+  var ch = activeChar();
+  var html = '';
+  html += sectionHTML('daily', '일일 숙제', ch);
+  html += sectionHTML('weekly', '주간 숙제', ch);
+  if (!state.settings.tipDismissed){
+    html += '<div class="tip"><span class="ic">!</span><span class="tx">' +
+      '카톡에서 열리지 않을 땐 우측 메뉴 → \'다른 브라우저로 열기\'(크롬·사파리)로 열어주세요. 기록은 사용 중인 브라우저에 자동 저장됩니다.' +
+      '</span><button class="x" data-act="tip-close" aria-label="안내 닫기">✕</button></div>';
+  }
+  $('view-quests').innerHTML = html;
+}
+
+function sectionHTML(kind, label, ch){
+  var qs = visibleQuests(kind);
+  var st = sectionStats(ch, kind);
+  var h = '<div class="sec-head"><h2>' + label + '</h2>' +
+    '<span class="sec-stat">' + esc(ch.name) + ' · <b>' + st.done + '/' + st.total + '</b> 완료 · ' + pctStr(st.ratio) + '</span></div>';
+  h += '<div class="qgrid">';
+  if (!qs.length){
+    h += '<div class="empty">숙제가 모두 숨겨져 있어요.<br>아래 버튼으로 다시 추가하거나 설정에서 복원할 수 있습니다.</div>';
+  }
+  for (var i = 0; i < qs.length; i++){ h += cardHTML(qs[i], ch); }
+  h += '</div>';
+  h += '<button class="addq" data-act="add-quest" data-kind="' + kind + '">+ ' + (kind === 'daily' ? '일일' : '주간') + ' 숙제 추가</button>';
+  return h;
+}
+
+function cardHTML(q, ch){
+  var p = getProg(ch, q.id);
+  var done = questDone(q, p), total = questTotal(q);
+  var ratio = total ? done / total : 0;
+  var cls = ratio >= 1 ? ' is-done' : (ratio > 0 ? ' is-part' : '');
+  var dot = ratio >= 1 ? 'g' : (ratio > 0 ? 'y' : '');
+
+  var h = '<article class="card' + cls + '" data-card="' + esc(q.id) + '">';
+  h += '<div class="chead"><div class="ctitle">' +
+    '<span class="t">' + esc(q.title) + '</span>' +
+    (q.desc ? '<span class="d">' + esc(q.desc) + '</span>' : '') +
+    '</div><div class="cright">' +
+    '<span class="cnt">' + done + '<span class="of">/' + total + '</span>' + (q.kind !== 'days' && q.unit ? esc(q.unit) : '') + '</span>' +
+    '<span class="dot ' + dot + '"></span>' +
+    '<button class="kebab" data-act="quest-menu" data-qid="' + esc(q.id) + '" aria-label="숙제 메뉴">⋯</button>' +
+    '</div></div>';
+
+  h += '<div class="cbody">';
+  if (q.kind === 'check') h += checkBody(q, done, total);
+  else if (q.kind === 'count') h += countBody(q, done, total);
+  else h += daysBody(q, p);
+  h += '</div></article>';
+  return h;
+}
+
+function checkBody(q, done, total){
+  var h = '<div class="checkrow"><div class="chks">';
+  for (var i = 0; i < total; i++){
+    h += '<button class="chk' + (i < done ? ' on' : '') + '" data-act="q-check" data-qid="' + esc(q.id) + '" data-idx="' + i + '" aria-label="' + esc(q.title) + ' ' + (i + 1) + '회차">' +
+      '<span>✓</span></button>';
+  }
+  h += '</div><button class="btn-all' + (done >= total ? ' isdone' : '') + '" data-act="q-all" data-qid="' + esc(q.id) + '">' +
+    (done >= total ? '전체 해제' : '전체 완료') + '</button></div>';
+  return h;
+}
+
+function countBody(q, done, total){
+  var steps = (q.steps && q.steps.length) ? q.steps : [1];
+  var h = '<div class="steps" style="grid-template-columns:repeat(' + (steps.length + 1) + ',1fr)">';
+  h += '<button class="stp minus" data-act="q-step" data-qid="' + esc(q.id) + '" data-step="-1">−1</button>';
+  for (var i = 0; i < steps.length; i++){
+    h += '<button class="stp" data-act="q-step" data-qid="' + esc(q.id) + '" data-step="' + steps[i] + '">+' + steps[i] + '</button>';
+  }
+  h += '</div>';
+  h += '<button class="stp complete" data-act="q-complete" data-qid="' + esc(q.id) + '">완료 (' + total + ')</button>';
+  h += '<div class="meter">' +
+    '<div class="bar"><i style="width:' + Math.round((total ? done / total : 0) * 100) + '%"></i></div>' +
+    '<input class="numin" type="number" inputmode="numeric" pattern="[0-9]*" min="0" max="' + total + '" value="' + done + '" ' +
+      'data-act="num" data-qid="' + esc(q.id) + '" aria-label="' + esc(q.title) + ' 진행 수치">' +
+    '<span class="unit">' + esc(q.unit || '') + '</span>' +
+    '</div>';
+  return h;
+}
+
+function daysBody(q, p){
+  var ds = q.days || [];
+  var h = '<div class="days">';
+  for (var i = 0; i < ds.length; i++){
+    var on = !!(p.days && p.days[ds[i].k]);
+    h += '<button class="daybtn' + (on ? ' on' : '') + '" data-act="q-day" data-qid="' + esc(q.id) + '" data-day="' + esc(ds[i].k) + '">' +
+      '<span>' + esc(ds[i].label) + '</span><span class="dv">' + (on ? '완료' : '미완료') + '</span></button>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---- history view ---- */
+function firstOfMonth(d){ return new Date(d.getFullYear(), d.getMonth(), 1); }
+function renderHistory(){
+  var m = ui.histMonth || firstOfMonth(new Date());
+  ui.histMonth = m;
+  var y = m.getFullYear(), mo = m.getMonth();
+  var now = new Date();
+  var curMonth = firstOfMonth(now);
+
+  var map = {};
+  for (var i = 0; i < state.history.length; i++){
+    var h = state.history[i];
+    if (h.kind === 'daily') map[h.key] = h;
+  }
+  var todayKey = state.periods.daily || dateKey(dailyStart(now, state.settings.dailyReset));
+  var live = { kind:'daily', key: todayKey, rate: r3(overallRate('daily')), chars: snapshot('daily'), live: true };
+  map[todayKey] = live;
+
+  /* month stats */
+  var dsum = 0, dcount = 0, best = 0;
+  var daysInMonth = new Date(y, mo + 1, 0).getDate();
+  for (var d = 1; d <= daysInMonth; d++){
+    var kk = y + '-' + pad2(mo + 1) + '-' + pad2(d);
+    if (map[kk]){ dsum += map[kk].rate; dcount++; if (map[kk].rate > best) best = map[kk].rate; }
+  }
+  var avg = dcount ? dsum / dcount : 0;
+
+  var html = '';
+  html += '<div class="monthnav">' +
+    '<button data-act="hist-prev" aria-label="이전 달">‹</button>' +
+    '<span class="mlabel">' + y + '년 ' + (mo + 1) + '월</span>' +
+    '<button data-act="hist-next" aria-label="다음 달"' + (m.getTime() >= curMonth.getTime() ? ' disabled' : '') + '>›</button>' +
+    '</div>';
+  html += '<div class="calhead"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>';
+
+  var lead = new Date(y, mo, 1).getDay();
+  html += '<div class="cal">';
+  for (var b = 0; b < lead; b++){ html += '<div class="cc blank"></div>'; }
+  /* 선택일이 이 달에 없으면: 오늘 → 그 달 마지막 기록일 → 1일 */
+  var monthPrefix = y + '-' + pad2(mo + 1) + '-';
+  var defaultSel = todayKey.indexOf(monthPrefix) === 0 ? todayKey : '';
+  if (!defaultSel){
+    for (var sd = daysInMonth; sd >= 1; sd--){
+      var sk = monthPrefix + pad2(sd);
+      if (map[sk]){ defaultSel = sk; break; }
+    }
+  }
+  if (!defaultSel) defaultSel = monthPrefix + '01';
+  var selKey = (ui.selDay && ui.selDay.indexOf(monthPrefix) === 0) ? ui.selDay : defaultSel;
+  for (var day = 1; day <= daysInMonth; day++){
+    var k = y + '-' + pad2(mo + 1) + '-' + pad2(day);
+    var rec = map[k];
+    var lvl = rec ? (rec.rate >= 0.999 ? 3 : (rec.rate >= 0.5 ? 2 : 1)) : -1;
+    var cls2 = 'cc' + (rec ? ' has lvl' + lvl : '') + (rec && rec.live ? ' today' : '') + (k === selKey ? ' sel' : '');
+    html += '<button class="' + cls2 + '" data-act="hist-day" data-key="' + k + '">' +
+      '<span class="dnum">' + day + '</span>' +
+      (rec ? '<span class="cbar"><i style="width:' + Math.round(ratioOf(rec.rate) * 100) + '%"></i></span>' : '') +
+      '</button>';
+  }
+  html += '</div>';
+  html += '<div class="legend">' +
+    '<span><i style="background:#4b5563"></i>0%</span>' +
+    '<span><i style="background:#eab308"></i>~49%</span>' +
+    '<span><i style="background:#d4af37"></i>50~99%</span>' +
+    '<span><i style="background:#22c55e"></i>100%</span>' +
+    '<span><i style="background:#d4af37;box-shadow:0 0 0 1px #d4af37"></i>오늘</span>' +
+    '</div>';
+  html += '<div class="sec-head"><h2>이번 달</h2><span class="sec-stat">기록 ' + dcount + '일 · 평균 <b>' + pctStr(avg) + '</b> · 최고 <b>' + pctStr(best) + '</b></span></div>';
+
+  /* selected day detail */
+  var selRec = map[selKey];
+  html += '<div class="card"><div class="dhead">' + dayLabel(selKey) + (selRec && selRec.live ? ' · 진행 중' : '') + '</div>' +
+    (selRec ? dayDetailBody(selRec) : '<div class="empty">이 날의 기록이 없습니다.</div>') + '</div>';
+
+  /* weekly history */
+  var weeks = state.history.filter(function(x){ return x.kind === 'weekly'; });
+  weeks = weeks.slice(Math.max(0, weeks.length - 8)).reverse();
+  var curWeekKey = state.periods.weekly || dateKey(weeklyStart(now, state.settings.weeklyDay, state.settings.weeklyTime));
+  var curWeek = { kind:'weekly', key: curWeekKey, rate: r3(overallRate('weekly')), chars: snapshot('weekly'), live: true };
+  html += '<div class="sec-head"><h2>주간 기록</h2><span class="sec-stat">최근 ' + (weeks.length + 1) + '주</span></div>';
+  html += weekCardHTML(curWeek);
+  for (var w = 0; w < weeks.length; w++){ html += weekCardHTML(weeks[w]); }
+  if (!weeks.length){
+    html += '<div class="hint" style="margin-top:8px">주간 숙제가 초기화되면 여기에 지난 주 기록이 쌓입니다.</div>';
+  }
+
+  $('view-history').innerHTML = html;
+}
+
+function dayLabel(key){
+  var d = keyToDate(key);
+  if (!d) return key;
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEKDAYS[d.getDay()] + ')';
+}
+function weekLabel(key){
+  var d = keyToDate(key);
+  if (!d) return key;
+  var e = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 6);
+  return (d.getMonth() + 1) + '/' + d.getDate() + ' ~ ' + (e.getMonth() + 1) + '/' + e.getDate();
+}
+function dayDetailBody(rec){
+  var chars = rec.chars || [];
+  if (!chars.length) return '<div class="empty">기록이 비어 있습니다.</div>';
+  var h = '';
+  for (var i = 0; i < chars.length; i++){
+    var c = chars[i];
+    h += '<div class="dchar"><div class="dchead"><span>' + esc(c.name) + '</span><b>' + pctStr(c.rate) + '</b></div><div class="ditems">';
+    var items = c.items || [];
+    for (var j = 0; j < items.length; j++){
+      var it = items[j];
+      if (!it.total) continue;
+      var full = it.done >= it.total;
+      h += '<span class="ditem' + (full ? ' on' : '') + '">' + esc(it.title) + ' ' + it.done + '/' + it.total + '</span>';
+    }
+    h += '</div></div>';
+  }
+  return h;
+}
+function weekCardHTML(rec){
+  var chars = rec.chars || [];
+  var h = '<div class="wcard"><div class="whead"><span class="wlabel">' + weekLabel(rec.key) + (rec.live ? ' · 이번 주' : '') + '</span>' +
+    '<span class="wrate">' + pctStr(rec.rate) + '</span></div>';
+  for (var i = 0; i < chars.length; i++){
+    h += '<div class="wrow"><span>' + esc(chars[i].name) + '</span><b>' + pctStr(chars[i].rate) + '</b></div>';
+  }
+  h += '<div class="wmini"><i style="width:' + Math.round(ratioOf(rec.rate) * 100) + '%"></i></div></div>';
+  return h;
+}
+
+/* ---- view/tab ---- */
+function setTab(tab){
+  ui.tab = tab === 'history' ? 'history' : 'quests';
+  $('view-quests').hidden = ui.tab !== 'quests';
+  $('view-history').hidden = ui.tab !== 'history';
+  var navs = document.querySelectorAll('.nav [data-tab]');
+  for (var i = 0; i < navs.length; i++){
+    navs[i].classList.toggle('on', navs[i].getAttribute('data-tab') === ui.tab);
+  }
+  if (ui.tab === 'history') renderHistory();
+  window.scrollTo(0, 0);
+}
+function renderAll(){
+  renderHeader();
+  renderQuests();
+  if (ui.tab === 'history') renderHistory();
+  $('view-quests').hidden = ui.tab !== 'quests';
+  $('view-history').hidden = ui.tab !== 'history';
+}
+
+/* ---- character actions ---- */
+function setActive(id){
+  if (!state.chars.some(function(c){ return c.id === id; })) return;
+  state.activeId = id;
+  save();
+  renderAll();
+}
+function openCharAdd(){
+  var n = 1;
+  var names = state.chars.map(function(c){ return c.name; });
+  while (names.indexOf('부캐' + n) >= 0) n++;
+  openModal(
+    '<div class="mhead"><div class="mtitle">부캐 추가</div><button class="x" data-act="modal-close" aria-label="닫기">✕</button></div>' +
+    '<div class="field"><label>캐릭터 이름</label>' +
+      '<input class="inp" id="newCharName" maxlength="12" placeholder="예: 부캐1" value="' + esc('부캐' + n) + '"></div>' +
+    '<div class="mfoot"><button class="btn ghost" data-act="modal-close">취소</button>' +
+      '<button class="btn gold" data-act="char-add-do">추가</button></div>'
+  );
+}
+function doCharAdd(){
+  var el = $('newCharName');
+  var name = el && el.value.trim() ? el.value.trim().slice(0, 12) : '부캐';
+  if (state.chars.length >= 20){ toast('캐릭터는 최대 20개까지 추가할 수 있어요'); return; }
+  var ch = { id: uid('c'), name: name, progress: {} };
+  state.chars.push(ch);
+  state.activeId = ch.id;
+  save();
+  closeModal();
+  renderAll();
+  toast('\'' + name + '\' 캐릭터를 추가했어요');
+}
+function openCharManage(){
+  var html = '<div class="mhead"><div class="mtitle">캐릭터 관리</div><button class="x" data-act="modal-close" aria-label="닫기">✕</button></div>' +
+    '<div class="mtext">이름을 바꾸거나 순서를 조정할 수 있어요. 이름은 언제든 바꿀 수 있습니다.</div>';
+  for (var i = 0; i < state.chars.length; i++){
+    var c = state.chars[i];
+    html += '<div class="crow">' +
+      '<input class="inp" data-act="rename" data-id="' + esc(c.id) + '" value="' + esc(c.name) + '" maxlength="12" aria-label="캐릭터 이름">' +
+      '<div class="cbtns">' +
+        '<button class="mini" data-act="char-up" data-id="' + esc(c.id) + '" aria-label="위로"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button class="mini" data-act="char-down" data-id="' + esc(c.id) + '" aria-label="아래로"' + (i === state.chars.length - 1 ? ' disabled' : '') + '>↓</button>' +
+        '<button class="mini del" data-act="char-del" data-id="' + esc(c.id) + '" aria-label="삭제"' + (state.chars.length <= 1 ? ' disabled' : '') + '>삭제</button>' +
+      '</div></div>';
+  }
+  html += '<button class="btn gold wide" data-act="add-char">+ 부캐 추가</button>';
+  openModal(html);
+}
+function moveChar(id, dir){
+  var idx = -1;
+  for (var i = 0; i < state.chars.length; i++){ if (state.chars[i].id === id) idx = i; }
+  if (idx < 0) return;
+  var to = idx + dir;
+  if (to < 0 || to >= state.chars.length) return;
+  var tmp = state.chars[idx];
+  state.chars[idx] = state.chars[to];
+  state.chars[to] = tmp;
+  save();
+  renderAll();
+  openCharManage();
+}
+function confirmCharDel(id){
+  var ch = null;
+  for (var i = 0; i < state.chars.length; i++){ if (state.chars[i].id === id) ch = state.chars[i]; }
+  if (!ch) return;
+  if (state.chars.length <= 1){ toast('캐릭터는 최소 1개가 필요해요'); return; }
+  askDialog({
+    title: '캐릭터 삭제',
+    message: '<b>' + esc(ch.name) + '</b> 캐릭터와 그 진행도를 삭제할까요?<br>지난 기록은 그대로 남습니다.',
+    ok: '삭제', danger: true
+  }).then(function(ok){
+    if (!ok) return;
+    state.chars = state.chars.filter(function(c){ return c.id !== id; });
+    if (state.activeId === id) state.activeId = state.chars[0].id;
+    save();
+    renderAll();
+    openCharManage();
+    toast('캐릭터를 삭제했어요');
+  });
+}
+
+/* ---- quest actions ---- */
+function qAct(el){
+  var qid = el.getAttribute('data-qid');
+  var q = findQuest(qid);
+  if (!q) return null;
+  return { q: q, p: getProg(activeChar(), qid) };
+}
+function afterQuestChange(){
+  save();
+  renderAll();
+}
+function openQuestMenu(qid){
+  var q = findQuest(qid);
+  if (!q) return;
+  var html = '<div class="mhead"><div class="mtitle">' + esc(q.title) + '</div><button class="x" data-act="modal-close" aria-label="닫기">✕</button></div>' +
+    '<div class="mtext">' + (kindOfQuest(q) === 'daily' ? '일일 숙제' : '주간 숙제') + ' · ' +
+      (q.kind === 'days' ? '요일 2회' : q.kind === 'check' ? '판수 체크' : '횟수 카운트') +
+      (q.custom ? ' · 직접 추가' : ' · 기본 숙제') + '</div>' +
+    '<div style="display:grid;gap:8px">' +
+      '<button class="btn gold" data-act="quest-edit" data-qid="' + esc(q.id) + '">이름 · 목표 수정</button>' +
+      '<button class="btn ghost" data-act="quest-hide" data-qid="' + esc(q.id) + '">이번 목록에서 숨기기</button>' +
+      (q.custom ? '<button class="btn danger" data-act="quest-del" data-qid="' + esc(q.id) + '">숙제 삭제</button>' : '') +
+    '</div>';
+  openModal(html);
+}
+function openQuestForm(kind, qid){
+  var q = qid ? findQuest(qid) : null;
+  var isNew = !q;
+  var k = q ? q.kind : 'check';
+  var total = q ? (q.kind === 'days' ? 2 : q.total) : 3;
+  var kindSel = isNew
+    ? '<div class="field"><label>종류</label><select class="inp" id="qfKind">' +
+        '<option value="check">판수 체크 (□ □ □)</option>' +
+        '<option value="count">횟수 카운트 (+1 · 완료)</option>' +
+        '<option value="days">요일 2회 (월 / 목)</option>' +
+      '</select></div>'
+    : '';
+  openModal(
+    '<div class="mhead"><div class="mtitle">' + (isNew ? '숙제 추가' : '숙제 수정') + '</div><button class="x" data-act="modal-close" aria-label="닫기">✕</button></div>' +
+    '<div class="field"><label>제목</label><input class="inp" id="qfTitle" maxlength="30" value="' + esc(q ? q.title : '') + '" placeholder="예: 길드 보스"></div>' +
+    kindSel +
+    '<div class="field" id="qfTotalWrap"><label>목표 개수</label><input class="inp" id="qfTotal" type="number" inputmode="numeric" min="1" max="99" value="' + total + '"></div>' +
+    '<div class="hint" id="qfHint"></div>' +
+    '<div class="mfoot"><button class="btn ghost" data-act="modal-close">취소</button>' +
+      '<button class="btn gold" data-act="quest-save" data-kind="' + kind + '" data-qid="' + (q ? esc(q.id) : '') + '">' + (isNew ? '추가' : '저장') + '</button></div>'
+  );
+  var sel = $('qfKind');
+  if (sel){
+    sel.value = k;
+    sel.addEventListener('change', function(){ syncQuestForm(); });
+  }
+  syncQuestForm();
+}
+function syncQuestForm(){
+  var sel = $('qfKind');
+  var k = sel ? sel.value : 'check';
+  var wrap = $('qfTotalWrap');
+  var hint = $('qfHint');
+  if (k === 'days'){
+    if (wrap) wrap.style.display = 'none';
+    if (hint) hint.textContent = '월요일 · 목요일 두 칸이 자동으로 만들어집니다.';
+  } else if (k === 'check'){
+    if (wrap) wrap.style.display = '';
+    if (hint) hint.textContent = '목표 개수만큼 체크박스가 생깁니다. (예: 3판 → □ □ □ · 최대 20개)';
+  } else {
+    if (wrap) wrap.style.display = '';
+    if (hint) hint.textContent = '진행도는 숫자와 +버튼으로 올리고 내릴 수 있습니다.';
+  }
+}
+function submitQuestForm(kind, qid){
+  var titleEl = $('qfTitle');
+  var title = titleEl ? titleEl.value.trim() : '';
+  if (!title){ toast('숙제 제목을 입력해 주세요'); if (titleEl) titleEl.focus(); return; }
+  var kindSel = $('qfKind');
+  var k = qid ? (findQuest(qid) ? findQuest(qid).kind : 'check') : (kindSel && kindSel.value ? kindSel.value : 'check');
+  if (k !== 'check' && k !== 'count' && k !== 'days') k = 'check';
+  var totalEl = $('qfTotal');
+  var total = totalEl ? clampInt(totalEl.value, 1, 99) : 3;
+  if (k === 'check' && total > 20) total = 20;
+
+  if (qid){
+    var q = findQuest(qid);
+    if (!q) return;
+    q.title = title.slice(0, 30);
+    if (q.kind !== 'days') q.total = total;
+    if (q.kind === 'count' && (!q.steps || !q.steps.length)) q.steps = [1];
+  } else {
+    var def = {
+      id: uid('q'),
+      title: title.slice(0, 30),
+      desc: '',
+      kind: k,
+      total: k === 'days' ? 2 : total,
+      unit: k === 'days' ? '회' : '',
+      steps: k === 'count' ? (total >= 8 ? [1, 3] : [1]) : [],
+      days: k === 'days' ? [{ k:'mon', label:'월요일' }, { k:'thu', label:'목요일' }] : [],
+      custom: true,
+      hidden: false
+    };
+    state.quests[kind].push(def);
+  }
+  save();
+  closeModal();
+  renderAll();
+  toast(qid ? '숙제를 수정했어요' : '숙제를 추가했어요');
+}
+function hideQuest(qid){
+  var q = findQuest(qid);
+  if (!q) return;
+  q.hidden = true;
+  save();
+  closeModal();
+  renderAll();
+  toast('목록에서 숨겼어요 · 설정에서 복원할 수 있습니다');
+}
+function deleteQuest(qid){
+  var q = findQuest(qid);
+  if (!q || !q.custom) return;
+  askDialog({
+    title: '숙제 삭제',
+    message: '<b>' + esc(q.title) + '</b> 숙제를 삭제할까요? 기록은 남습니다.',
+    ok: '삭제', danger: true
+  }).then(function(ok){
+    if (!ok) return;
+    var kind = kindOfQuest(q);
+    state.quests[kind] = state.quests[kind].filter(function(x){ return x.id !== qid; });
+    for (var i = 0; i < state.chars.length; i++){ delete state.chars[i].progress[qid]; }
+    save();
+    renderAll();
+    toast('숙제를 삭제했어요');
+  });
+}
+function restoreQuest(kind, qid){
+  var arr = state.quests[kind] || [];
+  for (var i = 0; i < arr.length; i++){ if (arr[i].id === qid){ arr[i].hidden = false; } }
+  save();
+  renderAll();
+  toast('숙제를 다시 표시했어요');
+}
+
+/* ---- settings ---- */
+function openSettings(){
+  var s = state.settings;
+  var dayOpts = '';
+  for (var i = 0; i < 7; i++){
+    dayOpts += '<option value="' + i + '"' + (i === s.weeklyDay ? ' selected' : '') + '>' + WEEKDAYS[i] + '요일</option>';
+  }
+  var hidden = [];
+  ['daily','weekly'].forEach(function(k){
+    (state.quests[k] || []).forEach(function(q){ if (q.hidden) hidden.push({ kind: k, q: q }); });
+  });
+
+  var html = '<div class="mhead"><div class="mtitle">설정</div><button class="x" data-act="modal-close" aria-label="닫기">✕</button></div>';
+
+  html += '<div class="mgroup"><div class="mgh">표시</div>' +
+    '<div class="field"><label>앱 제목</label>' +
+      '<input class="inp" data-act="set-live" data-key="title" maxlength="30" value="' + esc(s.title) + '"></div>' +
+    '<div class="field" style="margin-bottom:0"><label>부제목</label>' +
+      '<input class="inp" data-act="set-live" data-key="subtitle" maxlength="40" value="' + esc(s.subtitle) + '"></div>' +
+    '</div>';
+
+  html += '<div class="mgroup"><div class="mgh">초기화 시간</div>' +
+    '<div class="field"><label>일일 초기화 시각</label>' +
+      '<input class="inp" type="time" data-act="set" data-key="dailyReset" value="' + esc(s.dailyReset) + '"></div>' +
+    '<div class="field" style="margin-bottom:0"><label>주간 초기화</label>' +
+      '<div class="frow">' +
+        '<select class="inp" data-act="set" data-key="weeklyDay">' + dayOpts + '</select>' +
+        '<input class="inp" type="time" data-act="set" data-key="weeklyTime" value="' + esc(s.weeklyTime) + '">' +
+      '</div></div>' +
+    '<div class="hint">기본값은 일일 03:00 · 주간 월요일 03:00입니다. 시간이 지나면 자동으로 새 기간이 시작되고, 지난 기록은 ‘기록’에 쌓입니다.</div>' +
+    '</div>';
+
+  if (hidden.length){
+    html += '<div class="mgroup"><div class="mgh">숨긴 숙제</div>';
+    for (var h = 0; h < hidden.length; h++){
+      html += '<div class="hrow"><span class="hname">' + esc(hidden[h].q.title) +
+        '<span class="hkind">' + (hidden[h].kind === 'daily' ? '일일' : '주간') + '</span></span>' +
+        '<button class="mini wide2" data-act="quest-restore" data-kind="' + hidden[h].kind + '" data-qid="' + esc(hidden[h].q.id) + '">복원</button></div>';
+    }
+    html += '</div>';
+  }
+
+  html += '<div class="mgroup"><div class="mgh">데이터</div>' +
+    '<div style="display:grid;gap:8px">' +
+      '<button class="btn gold wide" data-act="backup">백업 파일 내려받기 (JSON)</button>' +
+      '<label class="btn ghost wide" style="cursor:pointer">백업 파일 불러오기' +
+        '<input type="file" accept=".json,application/json" data-act="restore-file" style="display:none"></label>' +
+      '<button class="btn ghost wide" data-act="help">사용 방법 보기</button>' +
+      '<button class="btn danger wide" data-act="hard-reset">전체 초기화</button>' +
+    '</div>' +
+    '<div class="hint">기록은 이 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 사라지니 가끔 백업해 주세요.</div>' +
+    '</div>';
+
+  html += '<div class="hint" style="text-align:center;margin-top:14px;opacity:.7">디아블로 이모탈 숙제표 · 제작: 그렘린 (Base CampS) · v' + VERSION + '</div>';
+  openModal(html);
+}
+
+function openHelp(){
+  openModal(
+    '<div class="mhead"><div class="mtitle">사용 방법</div><button class="x" data-act="modal-close" aria-label="닫기">✕</button></div>' +
+    '<div class="mtext">' +
+    '<b>1. 캐릭터</b><br>위쪽 이름표를 눌러 본캐·부캐를 1초 만에 바꿉니다. ‘+ 부캐’로 추가하고, ‘편집’에서 이름·순서를 바꿉니다.<br><br>' +
+    '<b>2. 숙제 체크</b><br>네모를 누르면 그 판까지 완료됩니다. ‘전체 완료’는 한 번에 채우고, ‘−1’로 되돌립니다. 일보·공균·주간보석은 +버튼이나 숫자 입력으로 조절합니다.<br><br>' +
+    '<b>3. 초기화</b><br>일일은 매일 03:00, 주간은 월요일 03:00에 자동으로 새로 시작합니다. 시간은 설정에서 바꿀 수 있습니다.<br><br>' +
+    '<b>4. 기록</b><br>아래 ‘기록’ 탭에서 달력으로 지난 달성률을 보고, 주간 기록도 확인합니다.<br><br>' +
+    '<b>5. 저장·백업</b><br>입력하는 즉시 이 브라우저에 자동 저장됩니다. 기기를 바꾸기 전에는 설정에서 백업 파일을 내려받아 두세요.' +
+    '</div>' +
+    '<div class="tip" style="margin:0"><span class="ic">!</span><span class="tx">카톡에서 열리지 않을 땐 우측 메뉴 → \'다른 브라우저로 열기\'(크롬·사파리)로 열어주세요. 기록은 사용 중인 브라우저에 자동 저장됩니다.</span></div>' +
+    '<div class="mfoot"><button class="btn gold wide" data-act="modal-close">확인</button></div>'
+  );
+}
+
+function openHardReset(){
+  askDialog({
+    title: '전체 초기화',
+    message: '모든 캐릭터, 숙제 진행도, 기록이 삭제됩니다.<br>이 작업은 되돌릴 수 없습니다.',
+    ok: '계속', danger: true
+  }).then(function(ok){
+    if (!ok) return;
+    openModal(
+      '<div class="mhead"><div class="mtitle">마지막 확인</div><button class="x" data-act="modal-close" aria-label="닫기">✕</button></div>' +
+      '<div class="mtext">계속하려면 아래에 <b>초기화</b>라고 입력하세요.</div>' +
+      '<input class="inp" id="resetWord" placeholder="초기화" autocomplete="off">' +
+      '<div class="mfoot"><button class="btn ghost" data-act="modal-close">취소</button>' +
+        '<button class="btn danger" data-act="hard-reset-do">삭제</button></div>'
+    );
+  });
+}
+function doHardReset(){
+  var el = $('resetWord');
+  if (!el || el.value.trim() !== '초기화'){ toast('\'초기화\'라고 정확히 입력해 주세요'); return; }
+  state = freshState();
+  ensureBase();
+  rollover(new Date());
+  save();
+  ui.histMonth = null;
+  ui.selDay = null;
+  closeModal();
+  renderAll();
+  toast('모든 데이터를 초기화했어요');
+}
+
+/* ---- backup / restore ---- */
+function downloadBackup(){
+  try{
+    var payload = JSON.stringify({ app: '디아블로 이모탈 숙제표', version: VERSION, exportedAt: new Date().toISOString(), data: state }, null, 2);
+    var blob = new Blob([payload], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'diablo-sukje-' + dateKey(new Date()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+    toast('백업 파일을 내려받았어요');
+  }catch (e){
+    toast('백업 파일을 만들지 못했어요');
+  }
+}
+function applyRestoreFile(input){
+  var file = input && input.files && input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var raw = null;
+    try{ raw = JSON.parse(String(reader.result)); }catch (e){ toast('JSON 파일을 읽지 못했어요'); return; }
+    var data = (raw && raw.data && typeof raw.data === 'object') ? raw.data : raw;
+    if (!data || typeof data !== 'object' || !Array.isArray(data.chars)){
+      toast('이 파일은 숙제표 백업이 아니에요');
+      return;
+    }
+    var preview = ensureBaseOn(hydrate(data));
+    askDialog({
+      title: '백업 불러오기',
+      message: '캐릭터 <b>' + preview.chars.length + '명</b>, 기록 <b>' + preview.history.length + '건</b>을 불러옵니다.<br>' +
+        '지금 쓰고 있는 데이터는 이 백업 내용으로 바뀝니다.',
+      ok: '불러오기'
+    }).then(function(ok){
+      if (!ok){ openSettings(); return; }
+      state = preview;
+      ensureBase();
+      rollover(new Date());
+      save();
+      ui.histMonth = null;
+      ui.selDay = null;
+      closeModal();
+      renderAll();
+      toast('백업을 불러왔어요');
+    });
+  };
+  reader.onerror = function(){ toast('파일을 읽지 못했어요'); };
+  reader.readAsText(file);
+}
+
+/* ---- settings field handling ---- */
+function applySetting(key, el){
+  var s = state.settings;
+  if (key === 'title' || key === 'subtitle'){
+    var v = String(el.value || '').trim().slice(0, key === 'title' ? 30 : 40);
+    if (key === 'title' && !v) return;
+    s[key] = v || s[key];
+    renderHeader();
+    save();
+    return;
+  }
+  if (key === 'dailyReset'){ s.dailyReset = normHM(el.value); }
+  else if (key === 'weeklyTime'){ s.weeklyTime = normHM(el.value); }
+  else if (key === 'weeklyDay'){ s.weeklyDay = clampInt(el.value, 0, 6); }
+  save();
+  rollover(new Date());
+  renderAll();
+}
+
+/* ---- quest number input ---- */
+function applyNumInput(el){
+  var qid = el.getAttribute('data-qid');
+  var q = findQuest(qid);
+  if (!q) return;
+  var p = getProg(activeChar(), qid);
+  p.n = clampInt(el.value, 0, questTotal(q));
+  afterQuestChange();
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+function handleAct(act, el){
+  var qid, kind, q, p, v;
+
+  switch (act){
+    case 'tab': setTab(el.getAttribute('data-tab')); break;
+    case 'char': setActive(el.getAttribute('data-id')); break;
+    case 'add-char': openCharAdd(); break;
+    case 'char-add-do': doCharAdd(); break;
+    case 'manage-char': openCharManage(); break;
+    case 'char-up': moveChar(el.getAttribute('data-id'), -1); break;
+    case 'char-down': moveChar(el.getAttribute('data-id'), 1); break;
+    case 'char-del': confirmCharDel(el.getAttribute('data-id')); break;
+
+    case 'q-check':
+      qid = el.getAttribute('data-qid');
+      q = findQuest(qid);
+      if (!q) break;
+      p = getProg(activeChar(), qid);
+      var idx = parseInt(el.getAttribute('data-idx'), 10) || 0;
+      var cur = Math.round(p.n || 0);
+      p.n = (cur > idx) ? idx : (idx + 1);
+      afterQuestChange();
+      break;
+    case 'q-all':
+      qid = el.getAttribute('data-qid');
+      q = findQuest(qid);
+      if (!q) break;
+      p = getProg(activeChar(), qid);
+      p.n = (Math.round(p.n || 0) >= questTotal(q)) ? 0 : questTotal(q);
+      afterQuestChange();
+      break;
+    case 'q-step':
+      qid = el.getAttribute('data-qid');
+      q = findQuest(qid);
+      if (!q) break;
+      p = getProg(activeChar(), qid);
+      v = parseInt(el.getAttribute('data-step'), 10) || 0;
+      p.n = clampInt((p.n || 0) + v, 0, questTotal(q));
+      afterQuestChange();
+      break;
+    case 'q-complete':
+      qid = el.getAttribute('data-qid');
+      q = findQuest(qid);
+      if (!q) break;
+      p = getProg(activeChar(), qid);
+      p.n = questTotal(q);
+      afterQuestChange();
+      break;
+    case 'q-day':
+      qid = el.getAttribute('data-qid');
+      q = findQuest(qid);
+      if (!q) break;
+      p = getProg(activeChar(), qid);
+      var dk = el.getAttribute('data-day');
+      p.days[dk] = !p.days[dk];
+      afterQuestChange();
+      break;
+
+    case 'quest-menu': openQuestMenu(el.getAttribute('data-qid')); break;
+    case 'quest-edit': kind = kindOfQuest(findQuest(el.getAttribute('data-qid'))); openQuestForm(kind, el.getAttribute('data-qid')); break;
+    case 'quest-hide': hideQuest(el.getAttribute('data-qid')); break;
+    case 'quest-del': deleteQuest(el.getAttribute('data-qid')); break;
+    case 'quest-restore': restoreQuest(el.getAttribute('data-kind'), el.getAttribute('data-qid')); break;
+    case 'add-quest': openQuestForm(el.getAttribute('data-kind'), ''); break;
+    case 'quest-save': submitQuestForm(el.getAttribute('data-kind'), el.getAttribute('data-qid')); break;
+
+    case 'tip-close':
+      state.settings.tipDismissed = true;
+      save();
+      renderQuests();
+      break;
+
+    case 'settings': openSettings(); break;
+    case 'help': openHelp(); break;
+    case 'backup': downloadBackup(); break;
+    case 'hard-reset': openHardReset(); break;
+    case 'hard-reset-do': doHardReset(); break;
+
+    case 'hist-prev': ui.histMonth = new Date(ui.histMonth.getFullYear(), ui.histMonth.getMonth() - 1, 1); renderHistory(); break;
+    case 'hist-next':
+      var nextM = new Date(ui.histMonth.getFullYear(), ui.histMonth.getMonth() + 1, 1);
+      if (nextM.getTime() <= firstOfMonth(new Date()).getTime()){ ui.histMonth = nextM; renderHistory(); }
+      break;
+    case 'hist-day': ui.selDay = el.getAttribute('data-key'); renderHistory(); break;
+
+    case 'modal-close': resolveDialog(false); break;
+    case 'dlg-no': resolveDialog(false); break;
+    case 'dlg-yes': resolveDialog(true); break;
+    default: break;
+  }
+}
+
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  if (t && t.nodeType === 3) t = t.parentNode;
+  if (!t || !t.closest) return;
+  var el = t.closest('[data-act]');
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+  if (act === 'set' || act === 'set-live' || act === 'num' || act === 'rename' || act === 'restore-file') return;
+  ev.preventDefault();
+  handleAct(act, el);
+});
+
+document.addEventListener('input', function(ev){
+  var t = ev.target;
+  if (!t || !t.getAttribute) return;
+  var act = t.getAttribute('data-act');
+  if (act === 'set-live') applySetting(t.getAttribute('data-key'), t);
+  else if (act === 'rename'){
+    var id = t.getAttribute('data-id');
+    for (var i = 0; i < state.chars.length; i++){
+      if (state.chars[i].id === id){
+        state.chars[i].name = String(t.value || '').slice(0, 12) || state.chars[i].name;
+      }
+    }
+    save();
+    renderHeader();
+  }
+});
+
+document.addEventListener('change', function(ev){
+  var t = ev.target;
+  if (!t || !t.getAttribute) return;
+  var act = t.getAttribute('data-act');
+  if (act === 'set'){
+    applySetting(t.getAttribute('data-key'), t);
+  } else if (act === 'num'){
+    applyNumInput(t);
+  } else if (act === 'rename'){
+    var id = t.getAttribute('data-id');
+    for (var i = 0; i < state.chars.length; i++){
+      if (state.chars[i].id === id){
+        var nm = String(t.value || '').trim().slice(0, 12);
+        state.chars[i].name = nm || '캐릭터';
+      }
+    }
+    save();
+    renderAll();
+  } else if (act === 'restore-file'){
+    applyRestoreFile(t);
+  }
+});
+
+document.addEventListener('keydown', function(ev){
+  if (ev.key === 'Escape' && modalEl) resolveDialog(false);
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+function load(){
+  var raw = null;
+  try{ raw = localStorage.getItem(DATA_KEY); }
+  catch (e){ storageOK = false; raw = null; }
+
+  if (!raw){
+    state = freshState();
+    ensureBase();
+    return;
+  }
+  try{
+    state = hydrate(JSON.parse(raw));
+  }catch (e){
+    try{ localStorage.setItem(BROKEN_PREFIX + Date.now(), raw); }catch (e2){}
+    state = freshState();
+    ensureBase();
+    save();
+    toast('저장된 데이터를 읽지 못해 새로 시작했어요');
+  }
+}
+
+function testStorage(){
+  try{
+    var k = 'di_clan_v1_probe';
+    localStorage.setItem(k, '1');
+    localStorage.removeItem(k);
+    return true;
+  }catch (e){ return false; }
+}
+
+function boot(){
+  storageOK = testStorage();
+  load();
+  var hadPeriods = !!(state.periods && state.periods.daily);
+  var rolled = rollover(new Date());
+  ensureBase();
+  renderAll();
+  setTab('quests');
+  if (!storageOK) setTimeout(function(){ toast('이 브라우저에서는 자동 저장이 제한될 수 있어요'); }, 900);
+  else if (rolled && hadPeriods) setTimeout(function(){ toast('새 숙제 기간이 시작되어 초기화했어요'); }, 500);
+
+  setInterval(function(){
+    if (rollover(new Date())){
+      renderAll();
+      toast('새 숙제 기간이 시작되어 초기화했어요');
+    }
+  }, 30000);
+
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && rollover(new Date())) renderAll();
+  });
+  window.addEventListener('focus', function(){
+    if (rollover(new Date())) renderAll();
+  });
+  window.addEventListener('pageshow', function(){
+    if (rollover(new Date())) renderAll();
+  });
+}
+
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+
+})();
+</script>
+</body>
+</html>
