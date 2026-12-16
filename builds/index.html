@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>디아블로 이모탈 커뮤니티 빌드 — diablo.tv/builds 한국어 미러</title>
+  <meta name="description" content="디아블로 이모탈 커뮤니티 빌드를 한국어로 정리한 팬 미러. 10개 직업별 PvP·PvE 빌드의 정수 8부위, 스킬, 세트, 전설 보석, 정복자, 평가를 한눈에 보고 단톡방으로 복사·공유하세요." />
+  <meta name="theme-color" content="#0b0b0e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0e'/%3E%3Cpath d='M32 8l6 16 16 6-16 6-6 16-6-16-16-6 16-6z' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- top bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#/" aria-label="커뮤니티 빌드 목록">
+          <span class="brand-mark" aria-hidden="true">⚔</span>
+          <span class="brand-text">
+            <span class="brand-title"><span class="bt-prefix">디아블로 이모탈 </span><b>커뮤니티 빌드</b></span>
+            <span class="brand-sub">diablo.tv/builds 한국어 미러 · 클랜 Base CampS</span>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="주요 메뉴">
+          <a class="nav-link" href="#/" id="nav-list">빌드 목록</a>
+          <a class="nav-link nav-cta" href="#/create" id="nav-create">＋ 내 빌드 만들기</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="main"></main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="footer-src">
+          원작 출처: <a href="https://diablo.tv/builds" target="_blank" rel="noopener noreferrer">diablo.tv/builds</a> 기반 한국어 미러
+        </p>
+        <p class="footer-note">
+          커뮤니티 빌드 데이터는 2026-12-16 기준 diablo.tv 공개 데이터에서 수집했습니다(40개 빌드 · 10개 직업).
+          한국어 명칭은 원문(영문)을 함께 표기하며, 일부 명칭은 원문 기준 번역이라 공식 표기와 다를 수 있습니다.
+          이 페이지는 팬이 만든 비공식 미러이며 Blizzard Entertainment와 관련이 없습니다.
+        </p>
+        <p class="footer-note">
+          내 빌드는 이 브라우저(localStorage)에만 저장됩니다. 서버 DB나 외부 API 키를 사용하지 않으며, 공유 링크(#b=…)에 빌드 내용이 압축·인코딩되어 담깁니다.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
